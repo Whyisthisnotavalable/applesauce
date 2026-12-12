@@ -401,3 +401,16 @@ function submitRegion() {
 }
 
 init();
+
+let checking = false;
+function automatic() {
+    if(document.getElementById("automatic").checked && !document.querySelector("#endorse").disabled && !checking && !endorsing) {
+        checking = true;
+        setTimeout(()=>{
+            if(!endorsing) document.querySelector("#endorse").click();
+            checking = false;
+        }, 10); //10 ms cooldown
+    }
+    requestAnimationFrame(automatic);
+}
+automatic();

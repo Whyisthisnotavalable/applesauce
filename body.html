@@ -15,7 +15,17 @@
     </h1>
 
     <p class="lead">A simple endorsement tool.</p>
-
+    <style>
+        .automatic {
+            background: rgb(13, 110, 253);
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .show2 {
+            display: none;
+        }
+    </style>
     <div class="accordion" id="accordion">
       <div class="accordion-item">
         <h2 class="accordion-header" id="loaderHeading">
@@ -160,7 +170,15 @@
                     </button>
                     <button class="btn link-primary" id="save">
                       Copy link to current progress
-                    </button>
+                    </button><br><br>
+                    <button class="btn btn-primary" onclick="this.textContent=document.getElementById('auto').classList.toggle('show2')?'Show':'Hide'">Show</button>   
+                    <div id="auto" class="show2" style="margin-top: 1em;">
+                        <div style="color:red;">AUTOMATICALLY SUBMITING ENDORSEMENTS IS NOT LEGAL, USE AT YOUR OWN RISK</div><br>
+                        <div class="automatic">
+                            <input type="checkbox" id="automatic" name="automatic" value="mode">
+                            <label for="automatic"> Automatically submit endorsements<br></label><br>
+                        </div>
+                    </div>
                   </div>
                 </div>
                 <div class="col-lg-7">
